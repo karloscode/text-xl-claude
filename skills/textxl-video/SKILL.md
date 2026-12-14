@@ -22,6 +22,13 @@ Answer the user in their language. Nothing here uploads anything: you render a f
 | Script, chapters, channel DNA | `get_script` (with `include_text`), `get_channel` | the script text they paste |
 | Audio | `get_narration` → `audio_url` (WAV, kept 7 days) | `<date> <title> - <voice>.wav` |
 | Timeline | `get_narration` → `timeline_url` (JSON, kept 7 days) | same name, `.timeline.json` (and `.srt`) |
+| Visual style | `get_channel` → `visual_style` (palette, fonts, captions, pacing, images, fixed elements, music, thumbnail) | the user's channel page in Text-xl, «Estilo visual» |
+
+`visual_style` is for the edit only: never feed it into the script or ask Text-xl to rewrite the
+script from it. If it is empty, propose one from the channel DNA (same 8 headings: PALETA,
+TIPOGRAFÍA, SUBTÍTULOS, RITMO, IMÁGENES, ELEMENTOS FIJOS, MÚSICA, MINIATURA, in the channel
+language), use it for this video and tell the user they can save it in Text-xl (channel →
+«Estilo visual», or «Generar estilo visual») so every video of the channel looks the same.
 
 No narration yet? `request_narration`, then poll `get_narration` every 60 s; the user's Text-xl tab
 (desktop, Chrome/Edge with WebGPU) generates it. For word-level subtitles the user ticks
@@ -89,7 +96,10 @@ It writes:
   is said. No `words` in the timeline? One caption per sentence.
 
 Look and feel live in CSS variables at the top of `index.html` (`--ground`, `--ink`, `--accent`,
-`--font-display`): set them from the channel DNA. Re-running the script overwrites both files, so
+`--font-display`): set them from `visual_style` (PALETA: fondo → `--ground`, texto → `--ink`,
+acento → `--accent`; TIPOGRAFÍA → `--font-display` and the caption font, loaded from Google Fonts),
+and match the caption size, position and word highlight to its SUBTÍTULOS line. No visual style?
+Use the one you proposed from the DNA (section 1). Re-running the script overwrites both files, so
 put scenes in their own sub-compositions under `compositions/` and add their hosts to `index.html`
 after generating. Then `npx hyperframes check` must say `ok: true`; with only the narration and
 captions, `first_frame_empty` is expected.
@@ -103,16 +113,18 @@ Write the edit plan as a table first and show it to the user:
 
 Rules for a narration (faceless) channel:
 
-- One scene per sentence or two. A new image every 4-8 s; never more than ~10 s static. Cut on
-  sentence starts (`segments[].start`), never in the middle of a word.
+- One scene per sentence or two. A new image every 4-8 s (or the RITMO line of `visual_style`);
+  never more than ~10 s static. Cut on sentence starts (`segments[].start`), never in the middle of a word.
 - What is on screen illustrates THAT sentence: the place, person, object, date or number that is
   being said. Put a number on screen only if it is in the script.
 - The first 15 seconds carry the title's promise: strongest image first, no logo intro, no
   "subscribe" card before the payoff.
 - Chapters (`get_script` → `chapters[].starts_with`): find those words in `words`/`segments` and add
   a short title card at that time; also paste them in the description.
-- Visual style from the channel DNA (`get_channel`): palette, mood and pacing follow its voice and
-  point of view. Same fonts and colours in every video of the channel.
+- Visual style from `visual_style` (`get_channel`): the kind of visuals in IMÁGENES picks the
+  `source` column, ELEMENTOS FIJOS gives the chapter cards, quote cards, lower thirds and ending,
+  MÚSICA the bed under the voice. Without it, from the DNA's voice and point of view. Same fonts
+  and colours in every video of the channel.
 
 ## 6. Media you are allowed to use
 
