@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "text-xl",
+  "description": "Text-xl plugins for Claude",
+  "owner": { "name": "Text-xl", "url": "https://text-xl.com" },
+  "plugins": [
+    {
+      "name": "text-xl",
+      "description": "Connect Text-xl (YouTube scripts and narration) and edit the video with HyperFrames or Remotion from the narration timeline.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://text-xl.com"
+    }
+  ]
+}

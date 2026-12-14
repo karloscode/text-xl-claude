@@ -1,0 +1,9 @@
+{
+  "name": "text-xl",
+  "description": "Text-xl for Claude: connect your Text-xl account (YouTube scripts with a director, editors and quality checks, narration with word timings) and turn a script and its narration into a finished video with HyperFrames or Remotion.",
+  "version": "0.1.0",
+  "author": { "name": "Text-xl", "url": "https://text-xl.com" },
+  "homepage": "https://text-xl.com",
+  "license": "MIT",
+  "keywords": ["youtube", "script", "narration", "tts", "hyperframes", "remotion", "video", "subtitles", "faceless"]
+}
