@@ -1,6 +1,6 @@
 ---
 name: textxl-video
-description: Turn a Text-xl script and its narration (WAV + timeline with word timings) into a finished YouTube video with HyperFrames (default) or Remotion. Use when the user wants to edit, assemble or render the video of a Text-xl script, add animated subtitles or B-roll on the narration, or asks what to do with the .timeline.json / .srt files.
+description: Turn a Text-xl script and its narration (WAV + timeline with word timings) into a finished YouTube video with HyperFrames (default) or Remotion. Use when the user wants to edit, assemble or render the video of a Text-xl script, add animated subtitles or B-roll on the narration, mix the soundtrack to YouTube loudness, check a render before publishing, or asks what to do with the .timeline.json / .srt files.
 ---
 
 # textxl-video
@@ -8,7 +8,7 @@ description: Turn a Text-xl script and its narration (WAV + timeline with word t
 From a Text-xl script and its narration to a rendered video. Text-xl writes the script and narrates
 it; this skill is the bridge to the video tool. Default tool: **HyperFrames** (HTML + GSAP → MP4,
 open source, Apache 2.0). Alternative: **Remotion**, when the user already uses it or asks for it:
-then follow `references/remotion.md` instead of sections 3, 4 and 7.
+then follow `references/remotion.md` instead of sections 3 and 4 and the HyperFrames commands of section 8 (the sound mix, the checklist of section 8 and `check-video.mjs` still apply).
 
 Each tool has its own official skills: install them and follow them for anything about the tool
 itself (animation, layout, fonts, rendering). This skill only covers what is specific to Text-xl.
@@ -134,23 +134,65 @@ YouTube demonetises "reused" and "inauthentic" content. Keep the video the chann
   Never clips from other creators, films or TV unless the user owns the rights.
 - Realistic generated images of real people, places or events: tell the user to tick YouTube's
   "altered or synthetic content" disclosure.
-- Music: royalty-free with a licence the user can show, under the voice (-20 to -24 dB), ducked
-  while the narrator speaks.
+- Music: royalty-free with a licence the user can show. `scripts/mix-audio.mjs` sets its level
+  and ducks it under the voice (section 7).
 - Keep a `credits.md` with every source; it goes in the description if the licence asks for it.
 
 If media is missing for a scene, write the scene with a placeholder and list it; do not invent a
 source.
 
-## 7. Render and hand back
+## 7. Sound: mix to YouTube's loudness
+
+Once the scene table is agreed, build the soundtrack before rendering:
 
 ```bash
-npx hyperframes check                     # must be ok before rendering
-npx hyperframes snapshot --at 1,30,90     # look at the start, a chapter change and the end
-npx hyperframes render -o out/video.mp4 --quality delivery   # --quality draft for a quick look
+node <this skill>/scripts/mix-audio.mjs assets/narration.wav assets/mix.wav \
+     [--music assets/music.mp3] [--cuts 12.4,20.1,…|--cuts-file scenes.json] [--sfx whoosh|pop|none]
 ```
 
-HyperFrames downloads its own headless Chrome on first render. A 10-minute video takes minutes:
-render `--quality draft` first, check it, then render `delivery`.
+- Output: 48 kHz stereo WAV at **-14 LUFS, -1.5 dBTP** (what YouTube normalises to: quieter
+  videos sound weak next to others, louder ones get turned down), exactly as long as the narration.
+  The voice is never moved or cut, so every timeline time still holds.
+- `--music`: the bed loops to the end at -20 dB and drops about 7-9 dB while the narrator speaks.
+  Follow the MÚSICA line of `visual_style`; no licensed track, no music.
+- `--cuts`: scene starts from the table (`from` column; `--cuts-file` takes `[12.4, …]` or
+  `[{ "from": 12.4 }, …]`). Each gets a short effect made on the spot, nothing downloaded:
+  `whoosh` (soft, peaks on the cut; default) or `pop` (lands on it). Use them on real scene changes
+  and chapter cards, not on every caption; `--sfx none` for calm channels (meditation, sleep, ASMR).
+
+Then point the `<audio>` of `index.html` at `assets/mix.wav` instead of `narration.wav` (re-running
+`timeline-to-hyperframes.mjs` with `--audio assets/mix.wav` does the same). With Remotion, use
+`mix.wav` in the `<Audio>`.
+
+## 8. Quality gate, render and hand back
+
+Never render the final MP4 straight away. Up to **3 rounds** of: check → look → fix.
+
+```bash
+npx hyperframes check --at-transitions            # layout, text out of frame, overlaps, contrast, dead stretches
+npx hyperframes check --safe-zone shorts          # 9:16 only: text clear of the Shorts/Reels/TikTok buttons
+npx hyperframes snapshot --review                 # each scene at start and middle + every cut, also at phone width
+```
+
+Look at every still yourself, not only the JSON. Fix before rendering:
+
+- Text cut by the frame edge or outside the safe area (16:9: 5 % margin, x 96–1824, y 72–988;
+  9:16: x 72–1008, y 140–1700) or one label over another.
+- A caption hiding the subject of the image, or a scene that does not match what is said then.
+- Fonts that fell back to a default (check the channel fonts actually loaded), blank or frozen
+  frames, a scene still on screen more than ~10 s (RITMO).
+- The first 3-4 seconds: is the strongest image there? A title card or logo is a fail.
+
+```bash
+npx hyperframes render -o out/draft.mp4 --quality draft      # quick look first
+npx hyperframes render -o out/video.mp4 --quality delivery
+node <this skill>/scripts/check-video.mjs out/video.mp4 --timeline assets/narration.timeline.json --size 1920x1080
+```
+
+`check-video.mjs` must say `"passed": true`: H.264 + yuv420p, AAC 48 kHz stereo, fast start,
+same length as the narration, -14 LUFS ±1 and true peak ≤ -1 dBTP. Each failure says how to fix it.
+
+HyperFrames downloads its own headless Chrome on first render. A 10-minute video takes minutes.
 
 Hand back: the MP4 path, the scene table, `credits.md`, the chapters for the description,
 and the list of placeholders still to fill. Last line, always: **ready to upload, or change it?**
