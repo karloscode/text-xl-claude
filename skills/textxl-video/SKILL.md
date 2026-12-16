@@ -23,6 +23,7 @@ Answer the user in their language. Nothing here uploads anything: you render a f
 | Audio | `get_narration` → `audio_url` (WAV, kept 7 days) | `<date> <title> - <voice>.wav` |
 | Timeline | `get_narration` → `timeline_url` (JSON, kept 7 days) | same name, `.timeline.json` (and `.srt`) |
 | Visual style | `get_channel` → `visual_style` (palette, fonts, captions, pacing, images, fixed elements, music, thumbnail) | the user's channel page in Text-xl, «Estilo visual» |
+| Sound settings | `get_channel` → `video_sound` (`sfx`: whoosh, pop or none; `music`: true or false) | the channel page in Text-xl, under «Estilo visual» |
 
 `visual_style` is for the edit only: never feed it into the script or ask Text-xl to rewrite the
 script from it. If it is empty, propose one from the channel DNA (same headings: PALETA,
@@ -160,6 +161,10 @@ node <this skill>/scripts/mix-audio.mjs assets/narration.wav assets/mix.wav \
   `[{ "from": 12.4 }, …]`). Each gets a short effect made on the spot, nothing downloaded:
   `whoosh` (soft, peaks on the cut; default) or `pop` (lands on it). Use them on real scene changes
   and chapter cards, not on every caption; `--sfx none` for calm channels (meditation, sleep, ASMR).
+- Channel sound settings: when `get_channel` returns `video_sound` (`{ sfx, music }`), they win.
+  Pass `--sfx <sfx>` as given (`whoosh`, `pop` or `none`). Use `--music` only when `music` is
+  `true` and the user has a licensed track; when it is `false`, no music, even if the MÚSICA line of
+  `visual_style` asks for some. Without `video_sound`, follow the rules above.
 
 Then point the `<audio>` of `index.html` at `assets/mix.wav` instead of `narration.wav` (re-running
 `timeline-to-hyperframes.mjs` with `--audio assets/mix.wav` does the same). With Remotion, use
