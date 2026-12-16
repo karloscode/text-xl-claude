@@ -25,9 +25,9 @@ Answer the user in their language. Nothing here uploads anything: you render a f
 | Visual style | `get_channel` → `visual_style` (palette, fonts, captions, pacing, images, fixed elements, music, thumbnail) | the user's channel page in Text-xl, «Estilo visual» |
 
 `visual_style` is for the edit only: never feed it into the script or ask Text-xl to rewrite the
-script from it. If it is empty, propose one from the channel DNA (same 8 headings: PALETA,
-TIPOGRAFÍA, SUBTÍTULOS, RITMO, IMÁGENES, ELEMENTOS FIJOS, MÚSICA, MINIATURA, in the channel
-language), use it for this video and tell the user they can save it in Text-xl (channel →
+script from it. If it is empty, propose one from the channel DNA (same headings: PALETA,
+TIPOGRAFÍA, SUBTÍTULOS, RITMO, IMÁGENES, ESCENAS, ELEMENTOS FIJOS, MÚSICA, MINIATURA, in the channel
+language; older channels may not have ESCENAS), use it for this video and tell the user they can save it in Text-xl (channel →
 «Estilo visual», or «Generar estilo visual») so every video of the channel looks the same.
 
 No narration yet? `request_narration`, then poll `get_narration` every 60 s; the user's Text-xl tab
@@ -122,7 +122,8 @@ Rules for a narration (faceless) channel:
 - Chapters (`get_script` → `chapters[].starts_with`): find those words in `words`/`segments` and add
   a short title card at that time; also paste them in the description.
 - Visual style from `visual_style` (`get_channel`): the kind of visuals in IMÁGENES picks the
-  `source` column, ELEMENTOS FIJOS gives the chapter cards, quote cards, lower thirds and ending,
+  `source` column, ESCENAS says which scene archetype each kind of idea gets (facts and
+  evidence, places, numbers…; use them, do not invent a new look per scene), ELEMENTOS FIJOS gives the chapter cards, quote cards, lower thirds and ending,
   MÚSICA the bed under the voice. Without it, from the DNA's voice and point of view. Same fonts
   and colours in every video of the channel.
 
