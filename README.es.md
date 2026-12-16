@@ -48,7 +48,7 @@ Text-xl es un **harness hecho solo para guiones de YouTube**, y este plugin lo c
 >
 > *"Nárralo con mi voz clonada y luego monta el vídeo con el estilo visual del canal."*
 >
-> *"El mismo vídeo en Short vertical."*
+> *"Dame tres títulos para el test A/B y el texto de la miniatura."*
 
 ## Qué incluye
 
@@ -73,7 +73,7 @@ Text-xl es un **harness hecho solo para guiones de YouTube**, y este plugin lo c
   con la paleta, las fuentes y el ritmo de tu canal.
 - Mezcla el sonido: narración, música opcional que baja cuando habla la voz y efectos cortos en
   los cambios de escena generados al momento, todo a **-14 LUFS / -1,5 dBTP**.
-- Control de calidad antes de entregar: textos cortados o solapados, zonas seguras de Shorts,
+- Control de calidad antes de entregar: textos cortados o solapados,
   subtítulos tapando lo importante, fotogramas vacíos, y al final códec, tamaño, duración y volumen.
 - Reglas para que el canal siga siendo monetizable: solo material propio o con licencia, un
   `credits.md`, y aviso para marcar en YouTube el contenido sintético cuando toque.
@@ -123,8 +123,8 @@ tu ordenador. La música y las imágenes son tuyas, con licencia o generadas por
 **¿Qué idiomas?** Guiones en el idioma de tu canal; narración en 13 idiomas con voz femenina y
 masculina, además de tu voz clonada.
 
-**¿Vídeos largos y Shorts?** Los dos: 1920×1080 para vídeos largos y 1080×1920 para Shorts, con las
-zonas seguras de Shorts, Reels y TikTok revisadas.
+**¿Qué tipo de vídeos?** Vídeos largos de YouTube: 1920×1080, de unos minutos a más de diez,
+con capítulos; los que suman horas de visualización.
 
 **¿YouTube lo verá como contenido "reutilizado" o "no auténtico"?** Los guiones se revisan por
 originalidad y punto de vista, y la skill solo usa material del que puedas enseñar licencia.

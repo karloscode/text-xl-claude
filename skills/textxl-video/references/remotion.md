@@ -16,7 +16,7 @@ Use `/remotion-best-practices` (and `/remotion-captions`, `/remotion-render`) fo
 company uses it commercially, check `/remotion-license`: Remotion is free for individuals and very
 small companies, larger ones need a company license.
 
-Defaults: 1920×1080 at 30 fps for long videos, 1080×1920 for Shorts. Composition length:
+Defaults: 1920×1080 at 30 fps. Composition length:
 `Math.ceil(timeline.duration * fps)`. Put the WAV in one `<Audio>` at frame 0 and never cut or speed
 it: every time in the timeline depends on it.
 
@@ -38,7 +38,7 @@ export function toCaptions(t: Timeline): Caption[] {
 
 const { pages } = createTikTokStyleCaptions({
   captions: toCaptions(timeline),
-  combineTokensWithinMilliseconds: 1200, // ~3-6 words per page; lower for Shorts
+  combineTokensWithinMilliseconds: 1200, // ~3-6 words per page
 });
 ```
 

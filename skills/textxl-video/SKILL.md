@@ -74,7 +74,7 @@ installed, installing them is the user's step: tell them to run `npx hyperframes
 (or `npx skills add heygen-com/hyperframes`) and open a new session. Some skills (`/style-sampling`, `/reverse-any-video`) need HyperFrames Pro;
 nothing in this skill does.
 
-Defaults: 1920×1080 at 30 fps for long videos, 1080×1920 for Shorts (`--size 1080x1920`).
+Text-xl is for long-form YouTube videos: 1920×1080 at 30 fps.
 
 ## 4. Narration and subtitles from the timeline
 
@@ -171,14 +171,12 @@ Never render the final MP4 straight away. Up to **3 rounds** of: check → look 
 
 ```bash
 npx hyperframes check --at-transitions            # layout, text out of frame, overlaps, contrast, dead stretches
-npx hyperframes check --safe-zone shorts          # 9:16 only: text clear of the Shorts/Reels/TikTok buttons
 npx hyperframes snapshot --review                 # each scene at start and middle + every cut, also at phone width
 ```
 
 Look at every still yourself, not only the JSON. Fix before rendering:
 
-- Text cut by the frame edge or outside the safe area (16:9: 5 % margin, x 96–1824, y 72–988;
-  9:16: x 72–1008, y 140–1700) or one label over another.
+- Text cut by the frame edge or outside the safe area (5 % margin: x 96–1824, y 72–988) or one label over another.
 - A caption hiding the subject of the image, or a scene that does not match what is said then.
 - Fonts that fell back to a default (check the channel fonts actually loaded), blank or frozen
   frames, a scene still on screen more than ~10 s (RITMO).
