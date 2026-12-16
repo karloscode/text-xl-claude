@@ -16,7 +16,7 @@ Use `/remotion-best-practices` (and `/remotion-captions`, `/remotion-render`) fo
 company uses it commercially, check `/remotion-license`: Remotion is free for individuals and very
 small companies, larger ones need a company license.
 
-Defaults: 1920×1080 at 30 fps for long videos, 1080×1920 for Shorts. Composition length:
+Defaults: 1920×1080 at 30 fps. Composition length:
 `Math.ceil(timeline.duration * fps)`. Put the WAV in one `<Audio>` at frame 0 and never cut or speed
 it: every time in the timeline depends on it.
 
@@ -38,7 +38,7 @@ export function toCaptions(t: Timeline): Caption[] {
 
 const { pages } = createTikTokStyleCaptions({
   captions: toCaptions(timeline),
-  combineTokensWithinMilliseconds: 1200, // ~3-6 words per page; lower for Shorts
+  combineTokensWithinMilliseconds: 1200, // ~3-6 words per page
 });
 ```
 
@@ -48,12 +48,16 @@ whose `fromMs..toMs` contains the current time. No `words`? Use `parseSrt` from
 
 ## Render
 
+Mix the soundtrack first (SKILL.md section 7) and use `public/mix.wav` in the `<Audio>`.
+
 ```bash
-npx remotion render <CompositionId> out/video.mp4 --codec=h264
+npx remotion render <CompositionId> out/video.mp4 --codec=h264 --pixel-format=yuv420p --audio-codec=aac
+node <skill>/scripts/check-video.mjs out/video.mp4 --timeline public/narration.timeline.json --size 1920x1080
 ```
 
-Check three frames (start, a chapter change, the end) with `npx remotion still` before the full
-render. If Remotion cannot download its headless browser (`remotion.media` blocked), pass
+Before the full render, take a still at the start + 0.3 s and the middle of every scene with
+`npx remotion still --frame=<n>` and go through the checklist of SKILL.md section 8 (text out of
+frame or overlapping, captions over the subject, fonts, first 3-4 seconds). If Remotion cannot download its headless browser (`remotion.media` blocked), pass
 `--browser-executable=<path to Chrome>`.
 
 A minimal working composition (narration + word-by-word subtitles) is in `../template/` (next to SKILL.md):
