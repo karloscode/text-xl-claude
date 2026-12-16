@@ -14,9 +14,7 @@ Después lo narra con tu voz y Claude monta el vídeo.
 [**Empieza con Text-xl →**](https://text-xl.com/?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) ·
 [Instalar el plugin](#instalar) · [Qué puedes pedirle](#qué-puedes-pedirle-a-claude) · [Planes](#planes) · [Preguntas](#preguntas)
 
-<img src="assets/example-frames.jpg" width="100%" alt="Seis fotogramas de un vídeo hecho de principio a fin con Text-xl y este plugin: título, cartela de capítulo, citas y cierre, con subtítulos palabra a palabra" />
-
-<sub>Un vídeo de 5 minutos hecho de principio a fin con este plugin: guion, narración y montaje, con el estilo visual del propio canal.</sub>
+<img src="assets/hero-es.jpg" width="100%" alt="Text-xl para Claude: del radar de nichos al guion, la narración con tu voz y el vídeo terminado" />
 
 </div>
 
@@ -125,6 +123,10 @@ Este plugin lleva Text-xl a Claude Code (y el conector a claude.ai).
 | `request_narration` · `get_narration` · `list_voices` | Narración con tu voz, WAV y línea de tiempo por palabra. |
 
 **Skill `textxl-video`**: del guion y la narración al MP4 terminado, renderizado en tu ordenador.
+
+<img src="assets/example-frames.jpg" width="100%" alt="Seis fotogramas de un vídeo hecho de principio a fin con Text-xl y este plugin: título, cartela de capítulo, citas y cierre, con subtítulos palabra a palabra" />
+
+<sub>Un vídeo de 5 minutos hecho de principio a fin con este plugin: guion, narración y montaje, con el estilo visual del propio canal.</sub>
 
 - Crea un proyecto de [HyperFrames](https://github.com/heygen-com/hyperframes) (o de [Remotion](https://www.remotion.dev) si ya lo usas).
 - Subtítulos palabra a palabra con los tiempos medidos: nada estimado ni transcrito otra vez.

@@ -14,9 +14,7 @@ Then it narrates it in your voice and Claude edits the video.
 [**Start with Text-xl →**](https://text-xl.com/en/?utm_source=github&utm_medium=readme&utm_campaign=claude-plugin) ·
 [Install the plugin](#install) · [What you can ask](#what-you-can-ask-claude) · [Plans](#plans) · [FAQ](#faq)
 
-<img src="assets/example-frames.jpg" width="100%" alt="Six frames of a video made end to end with Text-xl and this plugin: title, chapter card, quote cards and ending, with word-by-word subtitles" />
-
-<sub>A 5-minute video made end to end with this plugin: script, narration and edit, in the channel's own visual style.</sub>
+<img src="assets/hero-en.jpg" width="100%" alt="Text-xl for Claude: from niche radar to script, narration in your voice and the finished video" />
 
 </div>
 
@@ -124,6 +122,10 @@ This plugin brings Text-xl into Claude Code (and the connector into claude.ai).
 | `request_narration` · `get_narration` · `list_voices` | Narration in your voice, WAV plus word timeline. |
 
 **`textxl-video` skill**: from script and narration to a finished MP4, rendered on your machine.
+
+<img src="assets/example-frames.jpg" width="100%" alt="Six frames of a video made end to end with Text-xl and this plugin: title, chapter card, quote cards and ending, with word-by-word subtitles" />
+
+<sub>A 5-minute video made end to end with this plugin: script, narration and edit, in the channel's own visual style.</sub>
 
 - Builds a [HyperFrames](https://github.com/heygen-com/hyperframes) project (or [Remotion](https://www.remotion.dev) if you use it).
 - Word-by-word subtitles from the measured timings: nothing estimated, nothing transcribed again.
